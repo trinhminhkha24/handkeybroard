@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hand Keyboard Demo</title>
+    <!-- Correct file name: style.css -->
+    <link rel="stylesheet" href="style.css" />
+    <!-- MediaPipe dependencies (loaded from CDN at runtime) -->
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js"></script>
+</head>
+<body>
+    <main class="app two-col">
+        <section class="col camera">
+            <div class="stage">
+                <!-- The webcam stream -->
+                <video class="input_video" autoplay playsinline></video>
+                <!-- Overlay where we draw hands and key hints -->
+                <canvas class="output_canvas"></canvas>
+            </div>
+        </section>
+        <section class="col panel">
+            <header class="panel-header">
+                <h1>Hand Keyboard</h1>
+                <button id="clearBtn" title="Clear text">Clear</button>
+            </header>
+            <div class="typed big">
+                <textarea id="typedText" placeholder="Kết quả sẽ hiện ở đây..." spellcheck="false"></textarea>
+            </div>
+            <div class="legend">
+                Giơ ngón nào lên sẽ hiện phím ngón đó. Dùng đầu ngón cái làm con trỏ để chạm.
+            </div>
+        </section>
+    </main>
+
+    <script src="hand-keyboard.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
